@@ -1,5 +1,3 @@
-# xaymup.me
+# Just my personal website
 
-Personal website of Mohamed Alaa, built with Jekyll and hosted on GitHub Pages.
-
-Run it locally with `bundle install` and `bundle exec jekyll serve`.
+Welcome to my personal website repository! This is the codebase for my personal website, where you can learn more about me, my projects, and my professional journey.

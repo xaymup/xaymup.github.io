@@ -1,47 +1,110 @@
 ---
-layout: default
 title: Mohamed Alaa
+description: This is the personal website of Mohamed Alaa, a dedicated WordPress engineer and web support specialist based in Cairo, Egypt. Explore my portfolio, projects, and insights into the world of web development and server management
 ---
-<section class="intro">
-  <img src="https://avatars0.githubusercontent.com/u/3389529" alt="Mohamed Alaa" width="96" height="96">
-  <h1>Linux systems and WordPress hosting engineer</h1>
-  <p>I keep WordPress sites and Linux servers fast, secure and online. I've worked in web hosting since 2018, and I'm a Support Systems Admin at BigScoots. I also build my own tools, including GoPanel, a LEMP server panel written in Go.</p>
-  <p class="actions">
-    <a class="button" href="/cv/">View CV</a>
-    <a href="mailto:hi@xaymup.me">Email me</a>
-    <a href="https://github.com/Xaymup">GitHub</a>
-  </p>
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ page.title }}</title>
+  <link href="/basic.css" rel="stylesheet">
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DKR4GRTZNQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DKR4GRTZNQ');
+  </script>
+</head>
+<body class="fade-in">
+  <div id="content">
+    <div class="posts">
+      {% for post in paginator.posts %}
+        <article class="post">
+          <h3>{{ post.title }}</h3> 
+          <div class="date">• Written on {{ post.date | date: "%B %e, %Y" }}</div>
+          <div class="entry">
+            {{ post.excerpt }}
+            {% if post.content.size > post.excerpt.size %}
+              <a href="{{ post.url }}">Read more...</a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <article class="item">
-    <h3><a href="https://github.com/Xaymup/GoPanel">GoPanel</a></h3>
-    <p>A server management panel for LEMP stacks that ships as a single Go binary. Handles Nginx site configuration, files and system load, with one-time-password login and an API.</p>
-    <p class="meta">Go, Nginx, Linux. <a href="/gopanel/">Read about it</a></p>
-  </article>
-  <article class="item">
-    <h3><a href="https://kelma.io">Kelma.io</a></h3>
-    <p>A managed WordPress hosting platform for the Arab market, which I founded. I run its servers and built its WordPress cache plugin.</p>
-    <p class="meta">WordPress, PHP, Redis, Cloudflare</p>
-  </article>
-  <article class="item">
-    <h3><a href="https://github.com/Xaymup/ezclaw">EzClaw</a></h3>
-    <p>A terminal assistant for local language models, with saved memory and sandboxed file tools.</p>
-    <p class="meta">Python, SQLite, Ollama. <a href="/ezclaw-terminal-agent/">Read about it</a></p>
-  </article>
-  <article class="item">
-    <h3><a href="https://github.com/Xaymup/SD-orb">SD-orb</a></h3>
-    <p>Live visuals that react to music, generated in real time on the GPU.</p>
-    <p class="meta">Python, TensorRT, Stable Diffusion. <a href="/sd-orb-realtime-ai-vj/">Read about it</a></p>
-  </article>
-</section>
+    <div class="pagination">
+      {% for page in (1..paginator.total_pages) %}
+        <a href="{% if page == 1 %}/{% else %}{{ site.paginate_path | relative_url | replace: ':num', page }}{% endif %}" 
+           class="page-number {% if page == paginator.page %}current{% endif %}">{{ page }}</a>
+      {% endfor %}
+    </div>
 
-<section id="writing">
-  <h2>Writing</h2>
-  <ul class="posts">
-    {% for post in site.posts %}
-    <li><a href="{{ post.url }}">{{ post.title }}</a> <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %Y" }}</time></li>
-    {% endfor %}
-  </ul>
-</section>
+    <hr>
+    <div class="profile-section">
+      <div>
+        <img class="profile-img" src="https://avatars0.githubusercontent.com/u/3389529" alt="Mohamed Alaa">
+      </div>
+      <div class="profile-info">
+        <h6>Mohamed Alaa, Linux Systems and WordPress Hosting Engineer.</h6>
+        <p>I spend a lot of time on the computer, mostly working with Linux and free software. I write code, make music, and produce audiovisual experiences. I love music, art, and being outside.</p>
+        <div class="button-group">
+          <button><a href="https://www.linkedin.com/in/mohamed-alaa-740b6252">LinkedIn</a></button>
+          <button><a href="https://github.com/Xaymup">Github</a></button>
+          <button><a href="https://docs.google.com/document/d/1Hmj0DWr5iDjBzSjxTjszkPVP31_oaQ_MxgrQujJM6T0/edit?usp=sharing">Resume</a></button>
+          <button><a href="https://buymeacoffee.com/xaymup">Buy me a coffee!</a></button>
+          <button id="ssh-btn" onclick="copySSH()">Copy Public SSH Key</button>
+          <button><a href="mailto:hi@xaymup.me">Email</a></button>
+        </div>
+      </div>
+    </div>
+
+    <center><a href="https://kopimi.com/"><img src="https://kopimi.com/badges/modern-kopimi-logo.png" alt="Kopimi!" /></a></center>
+  </div>
+
+  <script>
+    function copySSH() {
+      var copyText = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC4jclIWhnasiF8Qb+u42ivd8FPv016p65BVzk3zZqvKV32CL4g6JgSakRsbSE2Zv8BxxCix5cXn0JXtAn6SIGM9HfpoRDvsaKId4ykBI6COf543vRHwqzGNUmFDLVFmcT54nyCBapaO/kF+/vQO3bConLBswf+cmyaSj2e70dErd+JSpO1cnUD36McPfU8N1GCPTOfWJ3rb7S13Li1+vKIIMyd/JaKdG1jrTOen5MrgZqgV2NCsQyz1rkgN4kanILxjtEa6rOe8ts/RI83sHux/4KhCMx6d6BSW3gTVQjFyBBYmGlGglvF5ViKhw7wPXWbV9mjZxycmzchs4G+rnQBcPtJFg2qqgC8qVblEmX5hOM17naJOe0WRPKnLv0CpCO4GZquH4DDqgx8U9foZOjpR0bhvRAsDZi7066MbkBl2pyFuv7fAbbRxRceAUZdOx8zD0EI9mhC7oBiNgk51U+PVDMrGtMQIUbjkODoQovB7Rt1eoHMawptKo91Fl7ztK0= hi@xaymup.me";
+      navigator.clipboard.writeText(copyText);
+      const btn = document.getElementById('ssh-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy Public SSH Key', 2000);
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadContent(url) {
+      const contentArea = document.getElementById('content');
+      contentArea.classList.add('fade-out');
+      setTimeout(() => {
+        fetch(url).then(res => res.text()).then(html => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const newContent = doc.querySelector('#content');
+          if (newContent) {
+            scrollToTop();
+            contentArea.innerHTML = newContent.innerHTML;
+            document.title = doc.querySelector('title').innerText;
+            history.pushState(null, '', url);
+            contentArea.classList.remove('fade-out');
+            contentArea.classList.add('fade-in');
+          }
+        });
+      }, 400);
+    }
+
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a');
+      if (link && link.origin === window.location.origin && !link.hash && link.target !== "_blank") {
+        e.preventDefault();
+        loadContent(link.href);
+      }
+    });
+    window.onpopstate = () => loadContent(location.pathname);
+  </script>
+</body>
+</html>
