@@ -3,10 +3,10 @@ layout: post
 title: Audio Reactive Stable Diffusion in Realtime
 ---
 
-I used Olegchomp's [TouchDiffusion](https://github.com/olegchomp/TouchDiffusion) component in TouchDesigner to create a real-time audio-visual experience. This component allowed me to blend diffusion models with live audio input, generating captivating visuals that react in sync with the sound. The result is a dynamic, immersive visuals that showcases the power of combining generative art with real-time sound analysis.
+I used Olegchomp's [TouchDiffusion](https://github.com/olegchomp/TouchDiffusion) component in TouchDesigner to create a real-time audio-visual experience. This component allowed me to blend diffusion models with live audio input, generating captivating visuals that react in sync with the sound. The result is dynamic, immersive visuals that showcase the power of combining generative art with real-time sound analysis.
 
-<video controls style="width: 500px; height: 500px;">
-  <source src="../video1.webm" type="video/webm">
+<video controls>
+  <source src="/video1.webm" type="video/webm">
 </video>
 
 The component utilizes img2img generation using [StreamDiffusion](https://github.com/cumulo-autumn/StreamDiffusion) to create real-time visuals based on an audio-reactive mask I developed. I've achieved impressive results with both SD-turbo and realisticVisionV60B1 + LCM.
