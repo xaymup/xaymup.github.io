@@ -7,7 +7,7 @@ description: This is the personal website of Mohamed Alaa, a dedicated WordPress
 <head>
   <meta charset="UTF-8">
   <title>{{ page.title }}</title>
-  <link href="/basic.css" rel="stylesheet">
+  <link href="/basic.css?v=5" rel="stylesheet">
   <meta name="description" content="{{ page.description | default: site.description }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DKR4GRTZNQ"></script>
@@ -18,12 +18,12 @@ description: This is the personal website of Mohamed Alaa, a dedicated WordPress
     gtag('config', 'G-DKR4GRTZNQ');
   </script>
 </head>
-<body class="fade-in">
+<body>
   <div id="content">
     <div class="posts">
       {% for post in paginator.posts %}
         <article class="post">
-          <h3>{{ post.title }}</h3> 
+          <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
           <div class="date">• Written on {{ post.date | date: "%B %e, %Y" }}</div>
           <div class="entry">
             {{ post.excerpt }}
@@ -45,66 +45,25 @@ description: This is the personal website of Mohamed Alaa, a dedicated WordPress
     <hr>
     <div class="profile-section">
       <div>
-        <img class="profile-img" src="https://avatars0.githubusercontent.com/u/3389529" alt="Mohamed Alaa">
+        <img class="profile-img" src="https://avatars0.githubusercontent.com/u/3389529" alt="Mohamed Alaa" width="100" height="100">
       </div>
       <div class="profile-info">
-        <h6>Mohamed Alaa, Linux Systems and WordPress Hosting Engineer.</h6>
+        <h1>Mohamed Alaa, Linux Systems and WordPress Hosting Engineer.</h1>
         <p>I spend a lot of time on the computer, mostly working with Linux and free software. I write code, make music, and produce audiovisual experiences. I love music, art, and being outside.</p>
         <div class="button-group">
-          <button><a href="https://www.linkedin.com/in/mohamed-alaa-740b6252">LinkedIn</a></button>
-          <button><a href="https://github.com/Xaymup">Github</a></button>
-          <button><a href="https://docs.google.com/document/d/1Hmj0DWr5iDjBzSjxTjszkPVP31_oaQ_MxgrQujJM6T0/edit?usp=sharing">Resume</a></button>
-          <button><a href="https://buymeacoffee.com/xaymup">Buy me a coffee!</a></button>
-          <button id="ssh-btn" onclick="copySSH()">Copy Public SSH Key</button>
-          <button><a href="mailto:hi@xaymup.me">Email</a></button>
+          <a class="btn" href="https://www.linkedin.com/in/mohamed-alaa-740b6252">LinkedIn</a>
+          <a class="btn" href="https://github.com/Xaymup">GitHub</a>
+          <a class="btn" href="https://docs.google.com/document/d/1Hmj0DWr5iDjBzSjxTjszkPVP31_oaQ_MxgrQujJM6T0/edit?usp=sharing">Resume</a>
+          <a class="btn" href="https://buymeacoffee.com/xaymup">Buy me a coffee!</a>
+          <button class="btn" id="ssh-btn" data-key="ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC4jclIWhnasiF8Qb+u42ivd8FPv016p65BVzk3zZqvKV32CL4g6JgSakRsbSE2Zv8BxxCix5cXn0JXtAn6SIGM9HfpoRDvsaKId4ykBI6COf543vRHwqzGNUmFDLVFmcT54nyCBapaO/kF+/vQO3bConLBswf+cmyaSj2e70dErd+JSpO1cnUD36McPfU8N1GCPTOfWJ3rb7S13Li1+vKIIMyd/JaKdG1jrTOen5MrgZqgV2NCsQyz1rkgN4kanILxjtEa6rOe8ts/RI83sHux/4KhCMx6d6BSW3gTVQjFyBBYmGlGglvF5ViKhw7wPXWbV9mjZxycmzchs4G+rnQBcPtJFg2qqgC8qVblEmX5hOM17naJOe0WRPKnLv0CpCO4GZquH4DDqgx8U9foZOjpR0bhvRAsDZi7066MbkBl2pyFuv7fAbbRxRceAUZdOx8zD0EI9mhC7oBiNgk51U+PVDMrGtMQIUbjkODoQovB7Rt1eoHMawptKo91Fl7ztK0= hi@xaymup.me">Copy Public SSH Key</button>
+          <a class="btn" href="mailto:hi@xaymup.me">Email</a>
         </div>
       </div>
     </div>
 
-    <center><a href="https://kopimi.com/"><img src="https://kopimi.com/badges/modern-kopimi-logo.png" alt="Kopimi!" /></a></center>
+    <div class="badge"><a href="https://kopimi.com/"><img src="https://kopimi.com/badges/modern-kopimi-logo.png" alt="Kopimi!" /></a></div>
   </div>
 
-  <script>
-    function copySSH() {
-      var copyText = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC4jclIWhnasiF8Qb+u42ivd8FPv016p65BVzk3zZqvKV32CL4g6JgSakRsbSE2Zv8BxxCix5cXn0JXtAn6SIGM9HfpoRDvsaKId4ykBI6COf543vRHwqzGNUmFDLVFmcT54nyCBapaO/kF+/vQO3bConLBswf+cmyaSj2e70dErd+JSpO1cnUD36McPfU8N1GCPTOfWJ3rb7S13Li1+vKIIMyd/JaKdG1jrTOen5MrgZqgV2NCsQyz1rkgN4kanILxjtEa6rOe8ts/RI83sHux/4KhCMx6d6BSW3gTVQjFyBBYmGlGglvF5ViKhw7wPXWbV9mjZxycmzchs4G+rnQBcPtJFg2qqgC8qVblEmX5hOM17naJOe0WRPKnLv0CpCO4GZquH4DDqgx8U9foZOjpR0bhvRAsDZi7066MbkBl2pyFuv7fAbbRxRceAUZdOx8zD0EI9mhC7oBiNgk51U+PVDMrGtMQIUbjkODoQovB7Rt1eoHMawptKo91Fl7ztK0= hi@xaymup.me";
-      navigator.clipboard.writeText(copyText);
-      const btn = document.getElementById('ssh-btn');
-      btn.textContent = 'Copied!';
-      setTimeout(() => btn.textContent = 'Copy Public SSH Key', 2000);
-    }
-
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function loadContent(url) {
-      const contentArea = document.getElementById('content');
-      contentArea.classList.add('fade-out');
-      setTimeout(() => {
-        fetch(url).then(res => res.text()).then(html => {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(html, 'text/html');
-          const newContent = doc.querySelector('#content');
-          if (newContent) {
-            scrollToTop();
-            contentArea.innerHTML = newContent.innerHTML;
-            document.title = doc.querySelector('title').innerText;
-            history.pushState(null, '', url);
-            contentArea.classList.remove('fade-out');
-            contentArea.classList.add('fade-in');
-          }
-        });
-      }, 400);
-    }
-
-    document.addEventListener('click', e => {
-      const link = e.target.closest('a');
-      if (link && link.origin === window.location.origin && !link.hash && link.target !== "_blank") {
-        e.preventDefault();
-        loadContent(link.href);
-      }
-    });
-    window.onpopstate = () => loadContent(location.pathname);
-  </script>
+  <script src="/site.js?v=5"></script>
 </body>
 </html>

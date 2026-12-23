@@ -1,8 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
 
 :root {
     --primary: hotpink;
-    --primary-dark: deeppink;
+    --primary-text: #d1006c; /* readable pink for text on white */
+    --code: #fdf1f7;
     --text: #2d3436;
     --text-light: #636e72;
     --bg-card: #ffffff;
@@ -32,12 +33,11 @@ body {
     padding: 3rem;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-    opacity: 1;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    overflow-wrap: break-word;
 }
 
 .fade-out { opacity: 0 !important; transform: translateY(-10px); }
-.fade-in { opacity: 1 !important; transform: translateY(0); }
 
 hr {
     height: 1px;
@@ -47,7 +47,9 @@ hr {
 }
 
 .post { margin-bottom: 3rem; }
-.post h1, .post h3 { font-size: 2.2rem; color: var(--text); line-height: 1.2; margin-bottom: 0.5rem; }
+.post > h1, .post > h2 { font-size: clamp(1.75rem, 6vw, 2.2rem); color: var(--text); line-height: 1.2; margin-bottom: 0.5rem; }
+.post > h2 a { color: inherit; text-decoration: none; }
+.post > h2 a:hover { color: var(--primary-text); }
 
 .date {
     font-size: 0.85rem;
@@ -60,51 +62,70 @@ hr {
 
 .entry { font-size: 1.15rem; }
 .entry p { margin-bottom: 1.5rem; }
-.entry h2 { margin: 2rem 0 1rem; font-size: 1.8rem; }
-.entry a { color: var(--primary); font-weight: bold; text-decoration: none; }
+.entry h2, .entry h3 { margin: 2.25rem 0 0.75rem; line-height: 1.3; }
+.entry h2 { font-size: 1.6rem; }
+.entry h3 { font-size: 1.4rem; }
+.entry ul, .entry ol { margin: 0 0 1.5rem; padding-left: 1.5rem; }
+.entry li { margin-bottom: 0.4rem; }
+.entry li::marker { color: var(--primary); }
+.entry a { color: var(--primary-text); font-weight: bold; text-decoration: none; }
+.entry a:hover, .home-link:hover, .post-navigation a:hover { text-decoration: underline; }
+.entry img, .entry video { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; }
+.entry video { aspect-ratio: 1; margin-bottom: 1.5rem; }
+.entry code { background: var(--code); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.88em; }
+.entry pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; margin-bottom: 1.5rem; }
+.entry pre code { padding: 0; background: none; }
 
 .profile-section { display: flex; gap: 25px; padding: 1rem 0 2.5rem 0; align-items: center; }
-.profile-img { border-radius: 50%; width: 100px; height: 100px; object-fit: cover; border: 3px solid var(--primary); }
-.profile-info h6 { font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 900; }
+.profile-img { flex-shrink: 0; border-radius: 50%; width: 100px; height: 100px; object-fit: cover; border: 3px solid var(--primary); }
+.profile-info h1 { font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 900; }
 
 .button-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
 
-button { 
-    background: transparent; 
-    border: 2px solid var(--primary); 
-    padding: 8px 16px; 
-    border-radius: 6px; 
-    cursor: pointer; 
-    transition: 0.3s; 
-    font-weight: bold; 
-    font-family: inherit; 
-    color: var(--primary); /* Default color for buttons without <a> tags */
+.btn {
+    display: inline-block;
+    background: transparent;
+    border: 2px solid var(--primary);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    font: bold 0.84rem/1.2 var(--font-main);
+    color: var(--primary-text);
+    text-decoration: none;
 }
 
-button a { color: var(--primary); text-decoration: none; }
-
-/* FIXED: Specificity fix for the SSH button hover */
-button:hover, button:hover#ssh-btn { 
-    background: var(--primary); 
-    color: white !important; 
+.btn:hover {
+    background: var(--primary-text);
+    border-color: var(--primary-text);
+    color: white;
 }
 
-button:hover a { color: white !important; }
+#ssh-btn { border-style: dashed; }
 
-#ssh-btn { border-style: dashed; color: var(--primary); }
+:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; border-radius: 4px; }
 
 .pagination { display: flex; justify-content: center; gap: 10px; margin: 2rem 0; }
-.pagination a { padding: 8px 16px; border: 1px solid var(--primary); border-radius: 6px; color: var(--primary); text-decoration: none; }
-.pagination a.current { background: var(--primary); color: white; }
+.pagination a { padding: 8px 16px; border: 1px solid var(--primary); border-radius: 6px; color: var(--primary-text); text-decoration: none; }
+.pagination a:hover { background: var(--code); }
+.pagination a.current { background: var(--primary-text); border-color: var(--primary-text); color: white; }
 
-.post-navigation { display: flex; justify-content: space-between; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 2rem; }
-.home-link { display: inline-block; margin-bottom: 2rem; color: var(--primary); text-decoration: none; font-weight: bold; }
+.post-navigation { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 2rem; }
+.post-navigation a { color: var(--primary-text); font-weight: bold; text-decoration: none; }
+.post-navigation .next { margin-left: auto; text-align: right; }
+.home-link { display: inline-block; margin-bottom: 2rem; color: var(--primary-text); text-decoration: none; font-weight: bold; }
 
-center img { margin-top: 2rem; max-width: 50px; opacity: 0.9; }
+.badge { text-align: center; }
+.badge img { margin-top: 2rem; max-width: 50px; opacity: 0.9; }
 
 @media (max-width: 600px) {
     body { padding: 0; }
     #content { padding: 1.5rem; border-radius: 0; }
     .profile-section { flex-direction: column; text-align: center; }
     .button-group { justify-content: center; }
+    .post-navigation { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #content, .btn { transition: none; }
 }
